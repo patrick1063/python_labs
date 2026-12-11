@@ -43,6 +43,10 @@ class stats:
         return self._sum / self._count
 
     @property
+    def sum(self) -> float:
+        return self._sum
+
+    @property
     def count(self) -> int:
         return self._count
 

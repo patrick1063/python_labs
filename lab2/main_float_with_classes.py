@@ -15,12 +15,12 @@ def process_file(path: str) -> dict[bytes, station_stats.stats]:
             if check is None:
                 final_dict[station_bytes] = station_stats.stats(temperature)
             else:
-                if temperature < check._min:
+                if temperature < check.min:
                     check._min = temperature
-                if temperature > check._max:
+                if temperature > check.max:
                     check._max = temperature
-                check._sum += temperature
-                check._count += 1
+                check._sum = temperature + check.sum
+                check._count = check.count + 1
     return final_dict
 
 
