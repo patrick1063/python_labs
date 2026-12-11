@@ -4,7 +4,7 @@ def round_half_up_mean(total: float, count: int) -> float:
         return int(mean * 10 + 0.5) / 10
     return int(mean * 10 - 0.5) / 10
 
-class station_stats:
+class stats:
     __slots__ = ["_min", "_max", "_sum", "_count"]
     
     def __init__(self, temperature: float) -> None:
