@@ -1,4 +1,5 @@
 """Solution to the one billion rows problem."""
+
 import sys
 
 def mean_tenths(total: int, count: int) -> int:
@@ -17,22 +18,22 @@ def main() -> None:
             for line in f:
                 station, temperature_read = line[:-1].split(";")
                 temperature = int(temperature_read.replace(".", ""))
-                check = dict_of_stations.get(station)
-                if check is None:
+                stat = dict_of_stations.get(station)
+                if stat is None:
                     dict_of_stations[station] = [temperature, temperature, temperature, 1]
                 else:
-                    if temperature < check[0]: check[0] = temperature
-                    if temperature > check[2]: check[2] = temperature
-                    check[1] += temperature
-                    check[3] += 1
+                    if temperature < stat[0]: stat[0] = temperature
+                    if temperature > stat[2]: stat[2] = temperature
+                    stat[1] += temperature
+                    stat[3] += 1
     except OSError as e:
         print(f"error: {e}", file=sys.stderr)
         sys.exit(1)
 
     for key in sorted(dict_of_stations):
-        min, total, max, count = dict_of_stations[key]
-        mean = mean_tenths(total, count)
-        print(f"{key};{float(min/10)};{float(mean/10)};{float(max/10)}")
+        min_temp, total_temp, max_temp, count = dict_of_stations[key]
+        mean = mean_tenths(total_temp, count)
+        print(f"{key};{float(min_temp/10)};{float(mean/10)};{float(max_temp/10)}")
         
 if __name__ == "__main__":
     main()
